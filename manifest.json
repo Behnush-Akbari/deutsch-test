@@ -1,0 +1,16 @@
+{
+  "name": "آکادمی B2 آلمانی (Goethe / ÖSD)",
+  "short_name": "Deutsch B2",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0b1120",
+  "theme_color": "#6366f1",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='33' fill='%23000'/><rect y='33' width='100' height='34' fill='%23dd0000'/><rect y='67' width='100' height='33' fill='%23ffce00'/><text x='50' y='58' font-size='32' font-weight='bold' text-anchor='middle' fill='white'>B2</text></svg>",
+      "sizes": "192x192",
+      "type": "image/svg+xml"
+    }
+  ]
+}

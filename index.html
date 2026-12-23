@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b1120" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Deutsch B2" />
+  <link rel="manifest" href="manifest.json" />
+  <title>آکادمی B2 آلمانی | Goethe & ÖSD</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="top-header">
+      <div class="brand">
+        <div class="flag-badge">B2</div>
+        <div>
+          <h1>آکادمی آلمانی (Goethe / ÖSD)</h1>
+          <p class="subtitle">۶۱ گرامر کامل A1–B2 • ۴۰۰ تمرین آزمون • برنامه ۳۰ روزه</p>
+        </div>
+      </div>
+      <div class="progress-summary">
+        <div class="progress-label">
+          <span>پیشرفت برنامه ۳۰ روزه</span>
+          <strong id="progress-text">0 / 30 روز</strong>
+        </div>
+        <div class="progress-bar-bg">
+          <div id="progress-bar-fill" class="progress-bar-fill"></div>
+        </div>
+      </div>
+    </header>
+
+    <nav class="main-nav">
+      <button class="nav-btn active" data-tab="plan"><span>📅</span> برنامه ۳۰ روزه</button>
+      <button class="nav-btn" data-tab="grammar"><span>📘</span> گرامر (۶۱ مبحث)</button>
+      <button class="nav-btn" data-tab="vocab"><span>🗂️</span> لغات و افعال</button>
+      <button class="nav-btn" data-tab="exam"><span>🎯</span> آزمون (۴۰۰ سوال)</button>
+    </nav>
+
+    <main id="main-content">
+      <!-- Tab 1: 30-Day Plan -->
+      <section id="tab-plan" class="tab-panel active">
+        <div class="panel-header">
+          <h2>برنامه ۳۰ روزه فشرده</h2>
+          <div class="filter-pills">
+            <button class="pill active" data-phase="all">همه روزها</button>
+            <button class="pill" data-phase="مرور A1–B1">مرور A1–B1</button>
+            <button class="pill" data-phase="یادگیری B2">یادگیری B2</button>
+            <button class="pill" data-phase="آزمون آزمایشی">آزمون آزمایشی</button>
+          </div>
+        </div>
+        <div id="plan-grid" class="plan-grid"></div>
+      </section>
+
+      <!-- Tab 2: Grammar (Accordion Title List) -->
+      <section id="tab-grammar" class="tab-panel">
+        <div class="panel-header">
+          <h2>بانک جامع گرامر (روی هر تیتر کلیک کنید)</h2>
+          <div class="filter-pills">
+            <button class="pill active" data-glevel="all">همه (۶۱)</button>
+            <button class="pill" data-glevel="A1">A1</button>
+            <button class="pill" data-glevel="A2">A2</button>
+            <button class="pill" data-glevel="B1">B1</button>
+            <button class="pill" data-glevel="B2">B2</button>
+          </div>
+        </div>
+        <div class="search-bar-wrap">
+          <input id="grammar-search" type="text" class="search-input" placeholder="جستجو در گرامرها (مثلاً: Konjunktiv, Passiv, nicht, es)..." oninput="renderGrammar()" />
+        </div>
+        <div id="grammar-list" class="grammar-list"></div>
+      </section>
+
+      <!-- Tab 3: Vocabulary & Verbs -->
+      <section id="tab-vocab" class="tab-panel">
+        <div class="panel-header">
+          <h2>لغات، افعال مهم و ساختارهای Nomen-Verb</h2>
+          <div class="filter-pills">
+            <button class="pill active" data-vtype="all">همه</button>
+            <button class="pill" data-vtype="Verb">افعال</button>
+            <button class="pill" data-vtype="Nomen">اسم‌ها</button>
+            <button class="pill" data-vtype="NVV">Nomen-Verb</button>
+            <button class="pill" data-vtype="Konnektor">حروف ربط</button>
+          </div>
+        </div>
+        <div class="flashcard-area">
+          <div id="flashcard" class="flashcard" onclick="flipCard()">
+            <div class="flashcard-inner">
+              <div class="flashcard-front">
+                <span id="fc-badge" class="badge">B2</span>
+                <h3 id="fc-de" dir="ltr">...</h3>
+                <p class="hint">برای دیدن معنی و مثال ضربه بزنید</p>
+              </div>
+              <div class="flashcard-back">
+                <h3 id="fc-fa">...</h3>
+                <p id="fc-ex" dir="ltr" class="example-de"></p>
+                <button class="speak-btn" onclick="event.stopPropagation(); speakGerman(document.getElementById('fc-de').textContent)">🔊 تلفظ آلمانی</button>
+              </div>
+            </div>
+          </div>
+          <div class="fc-controls">
+            <button class="btn-secondary" onclick="prevCard()">قبلی</button>
+            <span id="fc-counter">1 / 20</span>
+            <button class="btn-primary" onclick="nextCard()">بعدی</button>
+          </div>
+        </div>
+        <div id="vocab-table-container" class="vocab-list"></div>
+      </section>
+
+      <!-- Tab 4: Exam Simulator (100 items per skill) -->
+      <section id="tab-exam" class="tab-panel">
+        <div class="panel-header">
+          <h2>شبیه‌ساز ۴ مهارت (هر مهارت ۱۰۰ سوال/تمرین)</h2>
+          <div class="filter-pills">
+            <button class="pill active" data-skill="lesen">📖 Lesen (100)</button>
+            <button class="pill" data-skill="hoeren">🎧 Hören (100)</button>
+            <button class="pill" data-skill="schreiben">✍️ Schreiben (100)</button>
+            <button class="pill" data-skill="sprechen">🗣️ Sprechen (100)</button>
+          </div>
+        </div>
+        <div id="exam-content" class="exam-content"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="exam_data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
